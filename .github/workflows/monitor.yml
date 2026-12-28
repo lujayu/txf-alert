@@ -18,7 +18,10 @@ jobs:
           python-version: '3.11'
 
       - name: 安裝連線套件
-        run: pip install requests
+        run: pip install requests pandas
 
       - name: 執行台指期監控
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python txf_alert.py
